@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "MovieDesktopConsole": {
+      "commandName": "Project",
+      "commandLineArgs": "--stat"
+    },
+    "MovieDesktopWPF": {
+      "commandName": "Project"
+    }
+  }
+}

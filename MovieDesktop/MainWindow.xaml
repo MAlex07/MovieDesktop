@@ -1,0 +1,42 @@
+﻿<Window x:Class="MovieDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MovieDesktop"
+        mc:Ignorable="d"
+        Title="Film nyílvántartó" Height="450" Width="800">
+    <Grid Margin="10">
+
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DataGrid x:Name="dgMovies" Grid.Row="0" SelectionChanged="dgMovies_SelectionChanged" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding Title}" Width="*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Műfaj" Binding="{Binding Genre}" Width="*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Megjelenés éve" Binding="{Binding Year}" Width="*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Értékelés" Binding="{Binding Rating}" Width="*"></DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+            <TextBlock Text="A film címe: "/>
+            <TextBox x:Name="tbTitle" Margin="0,5,0,5"/>
+
+            <TextBlock Text="A film műfaja: "/>
+            <TextBox x:Name="tbGenre" Margin="0,5,0,5"/>
+
+            <TextBlock Text="Megjelenési év: "/>
+            <TextBox x:Name="tbYear" Margin="0,5,0,5"/>
+
+            <TextBlock Text="Értékelés: "/>
+            <TextBox x:Name="tbRating" Margin="0,5,0,5"/>
+
+            <Button Content="Módosítás" Height="30" Click="Button_Click"/>
+
+        </StackPanel>
+        
+    </Grid>
+</Window>
